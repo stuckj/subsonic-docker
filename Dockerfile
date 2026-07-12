@@ -13,10 +13,8 @@ RUN export DEBIAN_FRONTEND=noninteractive \
   && apt-get install -y locales ffmpeg openjdk-8-jre-headless nano flac lame mikmod timidity wget \
   && apt-get clean \
   && rm -rf /var/lib/apt/lists/*
-
 RUN sed -i -e 's/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen \
-  && locale-gen \
-  && localedef -i en_US -c -f UTF-8 -A /usr/share/locale/locale.alias en_US.UTF-8
+  && locale-gen
 
 RUN mkdir -p /opt/subsonic \
   && wget --no-check-certificate https://s3-eu-west-1.amazonaws.com/subsonic-public/download/subsonic-6.1.6-standalone.tar.gz \
