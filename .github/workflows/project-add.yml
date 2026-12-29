@@ -6,11 +6,6 @@ permissions:
 on:
   issues:
     types: [opened]
-  # Use pull_request_target so secrets are available for dependabot PRs.
-  # This is safe because this workflow only adds PRs to a project board
-  # and does not check out or execute any code from the PR.
-  pull_request_target:
-    types: [opened]
 
 jobs:
   add-to-project:
